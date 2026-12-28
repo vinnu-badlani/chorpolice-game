@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chor Police: Gully Ka Don</title>
+    <meta name="claude:search" content="A 3D browser arcade chase game set in a colourful Indian neighbourhood. Play as the chor (thief): grab loot, hide in bins, run across rooftops and escape. Or play as the police: follow clues, whistle, radio and dive to arrest the thief. Quick Chase, Survival, Police Patrol and Championship modes, touch and keyboard controls, cartoon characters, truck-art menus." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#d3154f" />
+    <meta name="description" content="Pakad Sake Toh Pakad Le! Ek crazy 3D gully chase game." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <style>
+      html,body,#root{height:100%;margin:0;overflow:hidden;background:#d3154f}
+      #splash{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#d3154f;color:#fff3d6;font:800 20px system-ui,sans-serif;z-index:99;transition:opacity .4s}
+      #splash i{width:64px;height:64px;border-radius:50%;border:9px dashed #ffb81c;animation:sp 1.6s linear infinite}
+      @keyframes sp{to{transform:rotate(360deg)}}
+    </style>
+  </head>
+  <body>
+    <div id="splash"><i></i><span>Gully saja rahe hain...</span></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
