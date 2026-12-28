@@ -5,6 +5,8 @@ import { engine } from '../engine'
 import type { Env, Mode, Side } from '../game/types'
 import { ACCESSORIES, CHOR_OUTFITS, COP_OUTFITS } from '../render/chars'
 import { AWARDS, CHAMP_ROUNDS, dailies, levelOf, useStore, type Settings as S } from '../state/store'
+import { AD_GAME, AD_MAIN, Ad } from './Ad'
+import { FullScreen } from './FullScreen'
 import { Icon } from './icons'
 
 const tap = (f: () => void) => () => { unlock(); play('click'); f() }
@@ -20,6 +22,7 @@ export const Logo = () => <h1 className="logo" aria-label="Chor Police"><span cl
 export function Menu() {
   const go = useStore(s => s.go), best = useStore(s => s.best), top = Math.max(0, ...Object.values(best)), set = useStore(s => s.settings), setting = useStore(s => s.setting)
   return <motion.div className="screen menu" {...fade}>
+    <FullScreen className="corner" />
     <Purse />
     <motion.div initial={{ y: -60, rotate: -6, opacity: 0 }} animate={{ y: 0, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 170, damping: 13 }}><Logo /><p className="tag">Pakad Sake Toh Pakad Le!</p></motion.div>
     <nav><Big id="play" onClick={() => go('select')}>PLAY NOW</Big>
@@ -27,6 +30,7 @@ export function Menu() {
       <div className="row"><Big c="amber" onClick={() => go('awards')}>Best score&nbsp;<b className="num">{top}</b></Big><Big c="cream" id="settings" onClick={() => go('settings')}>Sound: {set.sfx || set.music ? 'on' : 'off'}</Big></div>
     </nav>
     {!set.sfx && !set.music && <button className="link" onClick={tap(() => { setting('sfx', true); setting('music', true) })}>Sound on karo, mazaa double</button>}
+    <Ad slot={AD_MAIN} />
   </motion.div>
 }
 
@@ -104,7 +108,7 @@ export function Awards() {
 }
 export function Paused() {
   const go = useStore(s => s.go), { side, mode } = useStore()
-  return <motion.div className="screen panelwrap dimmed" {...fade}><div className="panel small"><h2 className="solo">Chai break</h2><div className="stack"><Big id="resume" onClick={() => engine.setPaused(false)}>Resume</Big><Big c="amber" id="restart" onClick={() => engine.start(side, mode)}>Restart</Big><Big c="teal" onClick={() => go('how')}>How to play</Big><Big c="cream" onClick={() => go('settings')}>Sound settings</Big><Big c="violet" id="quit" onClick={() => { engine.demo(); go('menu') }}>Main menu</Big></div></div></motion.div>
+  return <motion.div className="screen panelwrap dimmed" {...fade}><div className="panel small"><h2 className="solo">Chai break</h2><FullScreen className="center" /><div className="stack"><Big id="resume" onClick={() => engine.setPaused(false)}>Resume</Big><Big c="amber" id="restart" onClick={() => engine.start(side, mode)}>Restart</Big><Big c="teal" onClick={() => go('how')}>How to play</Big><Big c="cream" onClick={() => go('settings')}>Sound settings</Big><Big c="violet" id="quit" onClick={() => { engine.demo(); go('menu') }}>Main menu</Big></div></div></motion.div>
 }
 function Count({ to }: { to: number }) {
   const [v, set] = useState(0)
@@ -139,5 +143,5 @@ export function Over() {
     {(w.awards.length > 0 || w.daily.length > 0) && <ul className="news">{w.awards.map(a => <li key={a}><Icon n="star" s={16} />{AWARDS.find(k => k.id === a)!.name}</li>)}{w.daily.map(d => <li key={d}><Icon n="check" s={16} />{d}</li>)}</ul>}
     <div className="stack"><Big id="again" onClick={again}>{r.mode === 'championship' && c && !c.done ? (r.won ? 'Agla round' : 'Dobara try') : 'Ek aur round!'}</Big><div className="row"><Big c="blue" id="swap" onClick={swap}>Switch side</Big><Big c="amber" id="share" onClick={share}>Share result</Big></div><Big c="cream" id="home" onClick={() => { engine.demo(); s.go('menu') }}>Main menu</Big></div>
     {copied && <p className="msg" role="status">{copied}</p>}
-  </div></motion.div>
+  </div><Ad slot={AD_GAME} /></motion.div>
 }

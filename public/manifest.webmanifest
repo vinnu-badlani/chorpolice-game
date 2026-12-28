@@ -1,0 +1,12 @@
+{
+  "name": "Chor Police: Gully Ka Don",
+  "short_name": "Chor Police",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#d3154f",
+  "theme_color": "#d3154f",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
